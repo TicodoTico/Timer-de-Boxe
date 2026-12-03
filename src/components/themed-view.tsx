@@ -3,9 +3,9 @@ import { View, type ViewProps } from 'react-native';
 import { cn } from '@/utils/cn';
 
 const surfaceClasses = {
-  background: 'bg-background dark:bg-background-dark',
-  element: 'bg-element dark:bg-element-dark',
-  selected: 'bg-selected dark:bg-selected-dark',
+  background: 'bg-background',
+  surface: 'bg-surface',
+  raised: 'bg-raised',
 } as const;
 
 export type ThemedViewProps = ViewProps & {

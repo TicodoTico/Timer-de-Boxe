@@ -32,12 +32,18 @@ Run lint and typecheck before declaring any task done.
 ## Styling (NativeWind / Tailwind)
 
 - Style **all** components with Tailwind utility classes via the `className` prop (NativeWind v4, Tailwind CSS v3). Do not use `StyleSheet.create` or inline `style` objects for styling.
-- Exceptions, only where an API can't take `className`: navigation options (`screenOptions`, `tabBarActiveTintColor`, header colors) and color props like `SymbolView`'s `tintColor`. Take those values from `src/constants/theme.ts`, and keep it in sync with `tailwind.config.js`.
-- Theme colors live in `tailwind.config.js`. Light/dark pairs: `bg-background dark:bg-background-dark`, `bg-element dark:bg-element-dark`, `text-foreground dark:text-foreground-dark`, `text-muted dark:text-muted-dark`. Brand: `bg-accent`/`text-accent`. Timer phases: `text-phase-{idle|prep|round|rest|finished}`.
-- Prefer `ThemedText` (`type`, `tone`) and `ThemedView` (`surface`) for themed text and surfaces.
-- Combine classes with `cn()` from `@/utils/cn` (uses tailwind-merge, so the last conflicting class wins). Never build class names by interpolation (`text-${x}`): Tailwind only generates classes it finds written in full, so use a lookup map of full class strings.
-- Use `active:opacity-70` on `Pressable` for press feedback. For list content use `contentContainerClassName`.
+- Exceptions, only where an API can't take `className` or a value is only known at runtime: navigation options (`screenOptions`, header/tab colors and fonts), color props (`SymbolView` `tintColor`, `Switch` `trackColor`, `placeholderTextColor`), and safe-area insets (`style={{ paddingTop: insets.top }}`). Take color values from `src/constants/theme.ts`, and keep it in sync with `tailwind.config.js`.
+- The app is **dark-only**. Theme colors live in `tailwind.config.js`: `bg-background`, `bg-surface`, `bg-raised`, `text-foreground`, `text-muted`, `accent` (yellow), `info`, `success`, `danger`, and timer phases `bg-phase-{prep|round|rest|finished}`.
+- Headings, labels and numbers use the condensed display font: `font-display` (Bebas Neue, loaded in `src/app/_layout.tsx`), or `<ThemedText type="display">`.
+- Prefer `ThemedText` (`type`: default | muted | display) and `ThemedView` (`surface`) and override with `className`.
+- Combine classes with `cn()` from `@/utils/cn` (uses tailwind-merge, so the last conflicting class wins). Never build class names by interpolation (`bg-${x}`): Tailwind only generates classes it finds written in full, so use a lookup map of full class strings.
+- Use `active:opacity-70` on `Pressable` for press feedback. For lists/scroll views use `contentContainerClassName`.
 - After changing `tailwind.config.js`, restart Metro with `npx expo start --clear`.
+
+## App structure
+
+- State lives in one zustand store persisted to AsyncStorage: `src/store/app-store.ts` (timer config, saved workouts, history, settings).
+- Timer logic: `src/utils/timer-schedule.ts` builds the segment list (prepare, round, break, ...); `src/hooks/use-boxing-timer.ts` runs it from timestamps (accurate, catches up after backgrounding) and emits cues; `src/hooks/use-timer-feedback.ts` plays sounds (`assets/sounds/`, via expo-audio) and haptics.
 
 ## Building with EAS
 

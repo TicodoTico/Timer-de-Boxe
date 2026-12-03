@@ -1,43 +1,66 @@
-import type { Workout } from '@/types/workout';
+import type { AppSettings, TimerConfig, Workout } from '@/types/workout';
 
-/** Built-in presets shown on the Workouts tab. */
+/** Workouts created on first launch. Users can edit or delete them. */
 export const PRESET_WORKOUTS: Workout[] = [
   {
-    id: 'pro',
+    id: 'preset-pro',
     name: 'Pro Fight',
     rounds: 12,
+    prepDuration: 10,
     roundDuration: 180,
     restDuration: 60,
-    prepDuration: 10,
     warningTime: 10,
   },
   {
-    id: 'amateur',
+    id: 'preset-amateur',
     name: 'Amateur Bout',
     rounds: 3,
+    prepDuration: 10,
     roundDuration: 180,
     restDuration: 60,
-    prepDuration: 10,
     warningTime: 10,
   },
   {
-    id: 'heavy-bag',
+    id: 'preset-heavy-bag',
     name: 'Heavy Bag HIIT',
     rounds: 6,
+    prepDuration: 10,
     roundDuration: 120,
     restDuration: 30,
-    prepDuration: 10,
     warningTime: 10,
   },
   {
-    id: 'sparring',
+    id: 'preset-sparring',
     name: 'Sparring',
     rounds: 5,
+    prepDuration: 15,
     roundDuration: 120,
     restDuration: 60,
-    prepDuration: 15,
     warningTime: 10,
   },
 ];
 
-export const DEFAULT_WORKOUT = PRESET_WORKOUTS[1];
+export const DEFAULT_TIMER_CONFIG: TimerConfig = {
+  workoutId: null,
+  name: 'Timer',
+  rounds: 3,
+  prepDuration: 10,
+  roundDuration: 180,
+  restDuration: 60,
+  warningTime: 10,
+};
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  soundEnabled: true,
+  vibrationEnabled: true,
+  keepScreenAwake: true,
+};
+
+/** Limits and step sizes for the +/- steppers (seconds, except rounds). */
+export const CONFIG_LIMITS = {
+  rounds: { min: 1, max: 50, step: 1 },
+  prepDuration: { min: 0, max: 120, step: 5 },
+  roundDuration: { min: 15, max: 1800, step: 15 },
+  restDuration: { min: 0, max: 600, step: 15 },
+  warningTime: { min: 0, max: 60, step: 5 },
+} as const;

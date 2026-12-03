@@ -1,35 +1,44 @@
-/** A configurable boxing round-timer workout. All durations are in seconds. */
-export type Workout = {
-  id: string;
-  name: string;
+/** Timer settings shared by the Timer tab and saved workouts. All durations are in seconds. */
+export type WorkoutConfig = {
   rounds: number;
-  roundDuration: number;
-  restDuration: number;
-  /** Countdown before the first round starts. */
+  /** Countdown before the first round. 0 = no prepare phase. */
   prepDuration: number;
-  /** Seconds before the end of a round to sound the warning (e.g. the 10-second clapper). */
+  roundDuration: number;
+  /** Break between rounds. 0 = no break. */
+  restDuration: number;
+  /** Seconds before the end of a round to play the warning clapper. 0 = off. */
   warningTime: number;
 };
 
-/** The phase the timer is currently in. */
-export type TimerPhase = 'idle' | 'prep' | 'round' | 'rest' | 'finished';
-
-export type TimerState = {
-  phase: TimerPhase;
-  currentRound: number;
-  /** Seconds remaining in the current phase. */
-  remaining: number;
-  isRunning: boolean;
+/** A named workout saved on the Workouts tab. */
+export type Workout = WorkoutConfig & {
+  id: string;
+  name: string;
 };
 
-/** A completed (or abandoned) session, stored for the History tab. */
+/** What the Timer tab is currently set to. */
+export type TimerConfig = WorkoutConfig & {
+  /** Set when the config was loaded from a saved workout. */
+  workoutId: string | null;
+  name: string;
+};
+
+/** A finished or stopped session, shown on the History tab. */
 export type WorkoutSession = {
   id: string;
-  workoutId: string;
-  workoutName: string;
+  name: string;
   startedAt: string; // ISO timestamp
+  completed: boolean;
   roundsCompleted: number;
   totalRounds: number;
-  /** Total active time in seconds. */
+  roundDuration: number;
+  /** Active time in seconds (pauses excluded). */
   duration: number;
+};
+
+export type AppSettings = {
+  soundEnabled: boolean;
+  vibrationEnabled: boolean;
+  /** Prevent the screen from sleeping while the timer runs. */
+  keepScreenAwake: boolean;
 };

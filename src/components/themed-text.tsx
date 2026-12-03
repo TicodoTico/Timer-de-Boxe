@@ -3,32 +3,18 @@ import { Text, type TextProps } from 'react-native';
 import { cn } from '@/utils/cn';
 
 const typeClasses = {
-  default: 'text-base font-medium',
-  small: 'text-sm font-medium',
-  smallBold: 'text-sm font-bold',
-  subtitle: 'text-3xl font-semibold',
-  title: 'text-5xl font-semibold',
-  code: 'font-mono text-xs',
-} as const;
-
-const toneClasses = {
-  default: 'text-foreground dark:text-foreground-dark',
-  muted: 'text-muted dark:text-muted-dark',
-  /** No color class: set the color yourself via className. */
-  none: '',
+  default: 'text-base text-foreground',
+  muted: 'text-sm text-muted',
+  /** Condensed uppercase display font: headings, labels, big numbers. */
+  display: 'font-display text-2xl tracking-wide text-foreground',
 } as const;
 
 export type ThemedTextProps = TextProps & {
   type?: keyof typeof typeClasses;
-  tone?: keyof typeof toneClasses;
   className?: string;
 };
 
-export function ThemedText({
-  type = 'default',
-  tone = 'default',
-  className,
-  ...rest
-}: ThemedTextProps) {
-  return <Text className={cn(typeClasses[type], toneClasses[tone], className)} {...rest} />;
+/** Text with the app's default styles. Override anything (size, color) via className. */
+export function ThemedText({ type = 'default', className, ...rest }: ThemedTextProps) {
+  return <Text className={cn(typeClasses[type], className)} {...rest} />;
 }

@@ -1,38 +1,33 @@
-const { platformSelect } = require('nativewind/theme');
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // Every file that uses className must be matched here, or its classes won't be generated.
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
   presets: [require('nativewind/preset')],
-  // 'class' (not the default 'media') avoids a NativeWind 4 web crash. Native still follows the
-  // system scheme; on web the root layout toggles the `dark` class on <html>.
+  // The app is dark-only. 'class' (not 'media') also avoids a NativeWind 4 web crash.
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        // Light value is DEFAULT, dark value is `-dark`: use e.g. `bg-background dark:bg-background-dark`.
-        background: { DEFAULT: '#ffffff', dark: '#000000' },
-        element: { DEFAULT: '#F0F0F3', dark: '#212225' },
-        selected: { DEFAULT: '#E0E1E6', dark: '#2E3135' },
-        foreground: { DEFAULT: '#000000', dark: '#ffffff' },
-        muted: { DEFAULT: '#60646C', dark: '#B0B4BA' },
-        accent: '#E5383B',
-        // Timer phase colors (same in light and dark mode).
+        background: '#141416',
+        surface: '#1F1F23',
+        raised: '#2A2A2F',
+        foreground: '#F5F5F5',
+        muted: '#9B9BA4',
+        accent: '#FACC15',
+        info: '#38BDF8',
+        success: '#4ADE80',
+        danger: '#F87171',
+        // Timer phase panels.
         phase: {
-          idle: '#60646C',
-          prep: '#F4A261',
-          round: '#2A9D8F',
-          rest: '#E5383B',
-          finished: '#3C87F7',
+          prep: '#FACC15',
+          round: '#4ADE80',
+          rest: '#F87171',
+          finished: '#38BDF8',
         },
       },
       fontFamily: {
-        mono: platformSelect({
-          ios: 'ui-monospace',
-          android: 'monospace',
-          default: 'monospace',
-        }),
+        // Condensed display font for headings and timer digits (loaded in src/app/_layout.tsx).
+        display: ['BebasNeue_400Regular'],
       },
     },
   },

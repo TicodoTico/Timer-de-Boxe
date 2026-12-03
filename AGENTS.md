@@ -29,6 +29,16 @@ Run lint and typecheck before declaring any task done.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
+## Styling (NativeWind / Tailwind)
+
+- Style **all** components with Tailwind utility classes via the `className` prop (NativeWind v4, Tailwind CSS v3). Do not use `StyleSheet.create` or inline `style` objects for styling.
+- Exceptions, only where an API can't take `className`: navigation options (`screenOptions`, `tabBarActiveTintColor`, header colors) and color props like `SymbolView`'s `tintColor`. Take those values from `src/constants/theme.ts`, and keep it in sync with `tailwind.config.js`.
+- Theme colors live in `tailwind.config.js`. Light/dark pairs: `bg-background dark:bg-background-dark`, `bg-element dark:bg-element-dark`, `text-foreground dark:text-foreground-dark`, `text-muted dark:text-muted-dark`. Brand: `bg-accent`/`text-accent`. Timer phases: `text-phase-{idle|prep|round|rest|finished}`.
+- Prefer `ThemedText` (`type`, `tone`) and `ThemedView` (`surface`) for themed text and surfaces.
+- Combine classes with `cn()` from `@/utils/cn` (uses tailwind-merge, so the last conflicting class wins). Never build class names by interpolation (`text-${x}`): Tailwind only generates classes it finds written in full, so use a lookup map of full class strings.
+- Use `active:opacity-70` on `Pressable` for press feedback. For list content use `contentContainerClassName`.
+- After changing `tailwind.config.js`, restart Metro with `npx expo start --clear`.
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.

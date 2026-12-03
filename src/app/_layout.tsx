@@ -1,7 +1,9 @@
+import '@/global.css';
+
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -11,6 +13,13 @@ export default function RootLayout() {
   useEffect(() => {
     SplashScreen.hideAsync();
   }, []);
+
+  // Tailwind `dark:` classes on web key off a `dark` class on <html> (darkMode: 'class').
+  useEffect(() => {
+    if (Platform.OS === 'web') {
+      document.documentElement.classList.toggle('dark', colorScheme === 'dark');
+    }
+  }, [colorScheme]);
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>

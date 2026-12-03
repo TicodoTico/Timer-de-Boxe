@@ -1,10 +1,7 @@
-import { StyleSheet } from 'react-native';
-
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { TimerControls } from '@/components/timer/timer-controls';
 import { TimerDisplay } from '@/components/timer/timer-display';
-import { Spacing } from '@/constants/theme';
 import { DEFAULT_WORKOUT } from '@/constants/workouts';
 import { useBoxingTimer } from '@/hooks/use-boxing-timer';
 
@@ -14,8 +11,8 @@ export default function TimerScreen() {
   const { state, start, pause, reset } = useBoxingTimer(workout);
 
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="smallBold" themeColor="textSecondary">
+    <ThemedView className="flex-1 items-center justify-center gap-8 p-6">
+      <ThemedText type="smallBold" tone="muted">
         {workout.name}
       </ThemedText>
       <TimerDisplay state={state} totalRounds={workout.rounds} />
@@ -23,13 +20,3 @@ export default function TimerScreen() {
     </ThemedView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: Spacing.five,
-    padding: Spacing.four,
-  },
-});

@@ -1,6 +1,6 @@
 # Boxing Timer
 
-A boxing round timer built with Expo (SDK 58), TypeScript, and Expo Router.
+A boxing round timer built with Expo (SDK 58), TypeScript, Expo Router, and NativeWind (Tailwind CSS).
 
 ## Getting started
 
@@ -26,9 +26,13 @@ src/
 │   ├── timer/                # TimerDisplay, TimerControls
 │   ├── workouts/             # WorkoutCard
 │   └── …                     # Shared themed/UI components
-├── constants/                # Theme, preset workouts, default settings
+├── constants/                # Preset workouts, default settings, JS color values for navigation
 ├── hooks/                    # useBoxingTimer, theme hooks
 ├── store/                    # App state (to be added)
 ├── types/                    # Workout, TimerState, AppSettings …
-└── utils/                    # formatTime, getWorkoutDuration
+├── utils/                    # cn (class merging), formatTime, getWorkoutDuration
+└── global.css                # Tailwind entry point
 ```
+
+Styling uses Tailwind classes via NativeWind; theme colors are in `tailwind.config.js`.
+See `AGENTS.md` for the styling conventions.

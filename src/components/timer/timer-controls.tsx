@@ -1,8 +1,7 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Colors, Spacing } from '@/constants/theme';
+import { cn } from '@/utils/cn';
 
 type TimerControlsProps = {
   isRunning: boolean;
@@ -11,43 +10,19 @@ type TimerControlsProps = {
   onReset: () => void;
 };
 
+const buttonBase = 'min-w-[120px] items-center rounded-full px-6 py-4 active:opacity-70';
+
 export function TimerControls({ isRunning, onStart, onPause, onReset }: TimerControlsProps) {
   return (
-    <View style={styles.row}>
-      <Pressable onPress={onReset} style={({ pressed }) => pressed && styles.pressed}>
-        <ThemedView type="backgroundElement" style={styles.button}>
-          <ThemedText type="smallBold">Reset</ThemedText>
-        </ThemedView>
+    <View className="flex-row gap-4">
+      <Pressable onPress={onReset} className={cn(buttonBase, 'bg-element dark:bg-element-dark')}>
+        <ThemedText type="smallBold">Reset</ThemedText>
       </Pressable>
-      <Pressable
-        onPress={isRunning ? onPause : onStart}
-        style={({ pressed }) => pressed && styles.pressed}>
-        <View style={[styles.button, { backgroundColor: Colors.accent }]}>
-          <ThemedText type="smallBold" style={styles.primaryText}>
-            {isRunning ? 'Pause' : 'Start'}
-          </ThemedText>
-        </View>
+      <Pressable onPress={isRunning ? onPause : onStart} className={cn(buttonBase, 'bg-accent')}>
+        <ThemedText type="smallBold" tone="none" className="text-white">
+          {isRunning ? 'Pause' : 'Start'}
+        </ThemedText>
       </Pressable>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    gap: Spacing.three,
-  },
-  button: {
-    minWidth: 120,
-    alignItems: 'center',
-    paddingVertical: Spacing.three,
-    paddingHorizontal: Spacing.four,
-    borderRadius: Spacing.five,
-  },
-  primaryText: {
-    color: '#ffffff',
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-});

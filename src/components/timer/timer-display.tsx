@@ -1,16 +1,25 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Colors, Fonts, Spacing } from '@/constants/theme';
-import type { TimerState } from '@/types/workout';
+import type { TimerPhase, TimerState } from '@/types/workout';
+import { cn } from '@/utils/cn';
 import { formatTime } from '@/utils/format-time';
 
-const PHASE_LABELS: Record<TimerState['phase'], string> = {
+const PHASE_LABELS: Record<TimerPhase, string> = {
   idle: 'Ready',
   prep: 'Get Ready',
   round: 'Fight',
   rest: 'Rest',
   finished: 'Done',
+};
+
+// Full class names (not built with string interpolation) so Tailwind can find them.
+const PHASE_TEXT: Record<TimerPhase, string> = {
+  idle: 'text-phase-idle',
+  prep: 'text-phase-prep',
+  round: 'text-phase-round',
+  rest: 'text-phase-rest',
+  finished: 'text-phase-finished',
 };
 
 type TimerDisplayProps = {
@@ -19,31 +28,19 @@ type TimerDisplayProps = {
 };
 
 export function TimerDisplay({ state, totalRounds }: TimerDisplayProps) {
-  const color = Colors.phase[state.phase];
+  const color = PHASE_TEXT[state.phase];
 
   return (
-    <View style={styles.container}>
-      <ThemedText type="subtitle" style={{ color }}>
+    <View className="items-center gap-2">
+      <ThemedText type="subtitle" tone="none" className={color}>
         {PHASE_LABELS[state.phase]}
       </ThemedText>
-      <ThemedText style={[styles.time, { color }]}>{formatTime(state.remaining)}</ThemedText>
-      <ThemedText themeColor="textSecondary">
+      <ThemedText tone="none" className={cn('font-mono text-8xl font-bold tabular-nums', color)}>
+        {formatTime(state.remaining)}
+      </ThemedText>
+      <ThemedText tone="muted">
         Round {state.currentRound} / {totalRounds}
       </ThemedText>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    gap: Spacing.two,
-  },
-  time: {
-    fontSize: 96,
-    lineHeight: 104,
-    fontWeight: 700,
-    fontFamily: Fonts.mono,
-    fontVariant: ['tabular-nums'],
-  },
-});

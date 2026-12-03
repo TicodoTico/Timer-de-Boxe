@@ -22,9 +22,20 @@ export const Colors = {
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
   },
+  /** Brand accent (tab tint, primary buttons). */
+  accent: '#E5383B',
+  /** Colors for each timer phase. */
+  phase: {
+    idle: '#60646C',
+    prep: '#F4A261',
+    round: '#2A9D8F',
+    rest: '#E5383B',
+    finished: '#3C87F7',
+  },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type PhaseColor = keyof typeof Colors.phase;
 
 export const Fonts = Platform.select({
   ios: {
